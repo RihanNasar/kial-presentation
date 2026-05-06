@@ -311,51 +311,20 @@ exports.deleteCertificate = async (req, res, next) => {
       return next(new AppError("You can only delete your own certificates", 403));
     }
 
-    // If certificate was REJECTED, allow direct deletion without approval
-    if (certificate.status === "REJECTED") {
-      await prisma.certificate.delete({ where: { id: parseInt(id) } });
-
-      await prisma.auditLog.create({
-        data: {
-          action: `Rejected certificate deleted: ${certificate.type}`,
-          userId: req.user.id,
-        },
-      });
-
-      return res.json({
-        success: true,
-        message: "Rejected certificate deleted successfully",
-      });
-    }
-
-    // Set existing certificate to PENDING
-    await prisma.certificate.update({
-      where: { id: parseInt(id) },
-      data: { status: "PENDING" },
-    });
-
-    // Create Approval Request instead of deleting directly
-    await prisma.approvalRequest.create({
-      data: {
-        entityType: "Certificate",
-        entityId: parseInt(id),
-        action: "DELETE",
-        requestedBy: userId,
-        status: "PENDING",
-      }
-    });
+    // Direct deletion
+    await prisma.certificate.delete({ where: { id: parseInt(id) } });
 
     // Create audit log
     await prisma.auditLog.create({
       data: {
-        action: `Certificate deletion requested: ${certificate.type}`,
+        action: `Certificate deleted: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Certificate deletion submitted for CSO approval",
+      message: "Certificate deleted successfully",
     });
   } catch (error) {
     next(error);

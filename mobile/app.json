@@ -1,35 +1,25 @@
 {
   "expo": {
-    "name": "KIAL AVSEC",
-    "slug": "kial-avsec",
+    "name": "KIAL Secure Portal",
+    "slug": "kial-avsec-mobile",
     "version": "1.0.0",
+    "sdkVersion": "54.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/images/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FFFFFF"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.kial.avsec"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#C8102E"
       },
-      
       "package": "com.kial.avsec"
     },
-    "web": {
-      "favicon": "./assets/images/favicon.png"
-    },
+    "web": {},
     "plugins": [
-      "expo-asset",
       "expo-font",
-      "expo-secure-store"
+      "@react-native-community/datetimepicker"
     ]
   }
 }

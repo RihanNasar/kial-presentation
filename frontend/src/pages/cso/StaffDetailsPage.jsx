@@ -649,7 +649,7 @@ const StaffDetailsPage = () => {
             {staff.certificates && staff.certificates.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {staff.certificates.map((cert) => {
-                  const status = getCertificateStatus(cert.validFrom, cert.validTo);
+                  const status = cert.status === 'APPROVED' ? getCertificateStatus(cert.validFrom, cert.validTo) : cert.status;
                   const daysLeft = getDaysUntilExpiry(cert.validTo);
 
                   return (

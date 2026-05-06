@@ -1,57 +1,28 @@
-// KIAL AVSEC Mobile — Typography (V3 Refined Hierarchy)
-// Poppins — clean, modern, mobile-optimized
-import { Platform } from 'react-native';
+export const typography = {
+  // ── Font Families ──────────────────────────────────────
+  fontRegular: 'Outfit_400Regular',
+  fontMedium: 'Outfit_500Medium',
+  fontSemiBold: 'Outfit_600SemiBold',
+  fontBold: 'Outfit_700Bold',
 
-const fontFamily = Platform.select({
-    ios: 'Poppins',
-    android: 'Poppins',
-    default: 'Poppins',
-});
+  // ── Font Sizes ─────────────────────────────────────────
+  xs: 11,
+  sm: 13,
+  base: 15,
+  md: 17,
+  lg: 20,
+  xl: 24,
+  xxl: 28,
+  display: 34,
 
-export default {
-    family: fontFamily,
+  // ── Line Heights ───────────────────────────────────────
+  lineHeightTight: 1.2,
+  lineHeightNormal: 1.5,
+  lineHeightRelaxed: 1.75,
 
-    // Font sizes — tightened scale for mobile clarity
-    size: {
-        xxs: 10,
-        xs: 11,
-        sm: 13,
-        base: 15,
-        md: 17,
-        lg: 20,
-        xl: 24,
-        xxl: 28,
-        xxxl: 34,
-        display: 40,
-        displayLarge: 48,
-    },
-
-    // Font weights
-    weight: {
-        regular: '400',
-        medium: '500',
-        semibold: '600',
-        bold: '700',
-        extrabold: '800',
-        black: '900',
-    },
-
-    // Line heights
-    lineHeight: {
-        tight: 1.15,
-        snug: 1.3,
-        normal: 1.5,
-        relaxed: 1.75,
-    },
-
-    // Letter spacing presets
-    tracking: {
-        tighter: -1.5,
-        tight: -0.5,
-        normal: 0,
-        wide: 0.3,
-        wider: 0.6,
-        widest: 1.2,
-        ultraWide: 3,
-    },
+  // ── Letter Spacing ─────────────────────────────────────
+  trackingTight: -0.5,
+  trackingNormal: 0,
+  trackingWide: 0.5,
+  trackingWidest: 1.5,
 };

@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: kial_db
+    restart: always
+    environment:
+      POSTGRES_USER: kial_user
+      POSTGRES_PASSWORD: kial_password
+      POSTGRES_DB: kial_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    container_name: kial_backend
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - DATABASE_URL=postgresql://kial_user:kial_password@db:5432/kial_db?schema=public
+      - JWT_SECRET=your_super_secret_jwt_key_here
+      # Add other environment variables from your backend/.env here
+    ports:
+      - "5000:5000"
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: kial_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  backend_uploads:

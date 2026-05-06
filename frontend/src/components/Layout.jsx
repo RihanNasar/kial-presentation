@@ -86,12 +86,7 @@ const Layout = ({ children }) => {
       return [
         { path: `/entity/${eid}/dashboard`, label: "Dashboard", icon: Home, group: "Navigation" },
         { path: `/entity/${eid}/staff`, label: "My Staff", icon: Users, group: "App" },
-        {
-          path: `/entity/${eid}/certificates`,
-          label: "Certificates",
-          icon: FileText,
-          group: "App",
-        },
+        
       ];
     }
 

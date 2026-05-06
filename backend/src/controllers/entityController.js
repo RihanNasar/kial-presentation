@@ -290,6 +290,32 @@ exports.getMyCertificates = async (req, res, next) => {
 };
 
 /**
+ * Get all entity certificates for the logged-in entity
+ */
+exports.getMyEntityCertificates = async (req, res, next) => {
+  try {
+    const entityId = req.user.entityId;
+
+    if (!entityId) {
+      return next(new AppError("No entity associated with this user", 404));
+    }
+
+    const certificates = await prisma.entityCertificate.findMany({
+      where: { entityId },
+      include: { entity: true },
+      orderBy: { id: "desc" },
+    });
+
+    res.json({
+      success: true,
+      data: certificates,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * Create certificate for entity staff (submit for approval)
  */
 exports.createCertificate = async (req, res, next) => {
@@ -468,34 +494,20 @@ exports.deleteEntityCertificate = async (req, res, next) => {
       });
     }
 
-    // Set existing certificate to PENDING
-    await prisma.entityCertificate.update({
-      where: { id: parseInt(id) },
-      data: { status: "PENDING" },
-    });
-
-    // Create Approval Request
-    await prisma.approvalRequest.create({
-      data: {
-        entityType: "EntityCertificate",
-        entityId: parseInt(id),
-        action: "DELETE",
-        requestedBy: req.user.id,
-        status: "PENDING",
-      }
-    });
+    // Direct deletion
+    await prisma.entityCertificate.delete({ where: { id: parseInt(id) } });
 
     // Create audit log
     await prisma.auditLog.create({
       data: {
-        action: `Entity certificate deletion requested: ${certificate.type}`,
+        action: `Entity certificate deleted: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Entity certificate deletion submitted for CSO approval",
+      message: "Entity certificate deleted successfully",
     });
   } catch (error) {
     next(error);
@@ -623,34 +635,20 @@ exports.deleteCertificate = async (req, res, next) => {
       });
     }
 
-    // Set existing certificate to PENDING
-    await prisma.certificate.update({
-      where: { id: parseInt(id) },
-      data: { status: "PENDING" },
-    });
-
-    // Create Approval Request
-    await prisma.approvalRequest.create({
-      data: {
-        entityType: "Certificate",
-        entityId: parseInt(id),
-        action: "DELETE",
-        requestedBy: req.user.id,
-        status: "PENDING",
-      }
-    });
+    // Direct deletion
+    await prisma.certificate.delete({ where: { id: parseInt(id) } });
 
     // Create audit log
     await prisma.auditLog.create({
       data: {
-        action: `Certificate deletion requested: ${certificate.type}`,
+        action: `Certificate deleted: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Certificate deletion submitted for CSO approval",
+      message: "Certificate deleted successfully",
     });
   } catch (error) {
     next(error);
@@ -1033,31 +1031,20 @@ exports.deleteEntityCertificate = async (req, res, next) => {
       return next(new AppError("Entity certificate not found or unauthorized", 404));
     }
 
-    await prisma.entityCertificate.update({
-      where: { id: parseInt(id) },
-      data: { status: "PENDING" },
-    });
-
-    await prisma.approvalRequest.create({
-      data: {
-        entityType: "EntityCertificate",
-        entityId: certificate.id,
-        action: "DELETE",
-        requestedBy: req.user.id,
-        status: "PENDING",
-      },
+    await prisma.entityCertificate.delete({
+      where: { id: parseInt(id) }
     });
 
     await prisma.auditLog.create({
       data: {
-        action: `Requested deletion of entity certificate: ${certificate.type}`,
+        action: `Deleted entity certificate: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Entity certificate deletion requested successfully",
+      message: "Entity certificate deleted successfully",
     });
   } catch (error) {
     next(error);

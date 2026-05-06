@@ -57,6 +57,11 @@ router.post(
 );
 
 // Entity Certificate Management
+router.get(
+  "/entity-certificates",
+  restrictTo("ENTITY_HEAD"),
+  entityController.getMyEntityCertificates
+);
 router.post(
   "/entity-certificates",
   restrictTo("ENTITY_HEAD"),

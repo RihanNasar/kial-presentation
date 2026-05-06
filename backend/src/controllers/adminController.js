@@ -1237,3 +1237,40 @@ exports.deleteCertificateType = async (req, res, next) => {
     next(error);
   }
 };
+
+/**
+ * Get all audit logs (CSO only)
+ */
+exports.getAuditLogs = async (req, res, next) => {
+  try {
+    const limit = parseInt(req.query.limit) || 100;
+    const skip = parseInt(req.query.skip) || 0;
+
+    const logs = await prisma.auditLog.findMany({
+      take: limit,
+      skip: skip,
+      orderBy: { timestamp: "desc" },
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            role: true,
+          },
+        },
+      },
+    });
+
+    const total = await prisma.auditLog.count();
+
+    res.json({
+      success: true,
+      logs: logs,
+      total,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+

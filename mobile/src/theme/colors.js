@@ -1,68 +1,32 @@
-// KIAL AVSEC Mobile — Design System Colors (V3 Glassmorphic)
-// Premium palette: near-white foundation, charcoal contrast, controlled red accents
+export const colors = {
+  // ── Brand ──────────────────────────────────────────────
+  primary: '#C8102E',         // KIAL Red
+  primaryDark: '#9E0B23',     // Deeper red for pressed states
+  primaryLight: '#F5D0D6',    // Soft red for badges/backgrounds
 
-export default {
-    // ─── Primary Brand (KIAL Red) ───────────────────────────
-    primary: '#E51D28',
-    primaryLight: '#FF4D55',
-    primaryDark: '#B9141D',
-    primaryGlow: 'rgba(229, 29, 40, 0.08)',   // Subtle red overlay for glass
-    primarySoft: 'rgba(229, 29, 40, 0.05)',    // Ultra-soft red wash
+  // ── Neutrals ───────────────────────────────────────────
+  background: '#F5F6FA',      // App background
+  surface: '#FFFFFF',         // Card / sheet background
+  surfaceAlt: '#F0F1F5',      // Alternate surface (list rows)
+  border: '#E4E5EC',          // Dividers, input borders
 
-    // ─── Accent (Charcoal / Deep) ───────────────────────────
-    accent: '#1A1A2E',
-    accentLight: '#2D2D44',
-    accentSoft: 'rgba(26, 26, 46, 0.06)',
+  // ── Text ───────────────────────────────────────────────
+  text: '#1A1D2E',            // Primary text (deep slate)
+  textSecondary: '#4A4F6A',   // Secondary text
+  textMuted: '#9396A8',       // Placeholder / muted
 
-    // Legacy compat
-    red: '#E51D28',
-    redLight: '#FEF0F0',
+  // ── Status ─────────────────────────────────────────────
+  success: '#12B76A',
+  successLight: '#D1FADF',
+  warning: '#F79009',
+  warningLight: '#FEF0C7',
+  danger: '#F04438',
+  dangerLight: '#FEE4E2',
+  info: '#0BA5EC',
+  infoLight: '#E0F2FE',
 
-    // ─── Backgrounds ────────────────────────────────────────
-    white: '#FFFFFF',
-    background: '#FAFAFA',
-    surface: '#FFFFFF',
-    surfaceElevated: '#FFFFFF',
-    surfaceDim: '#F5F5F7',
-
-    // ─── Glassmorphic tokens ────────────────────────────────
-    glassBg: 'rgba(255, 255, 255, 0.72)',
-    glassBgStrong: 'rgba(255, 255, 255, 0.88)',
-    glassBorder: 'rgba(255, 255, 255, 0.45)',
-    glassBorderSubtle: 'rgba(0, 0, 0, 0.04)',
-    glassRedTint: 'rgba(229, 29, 40, 0.03)',
-    glassShadow: 'rgba(0, 0, 0, 0.06)',
-
-    // ─── Borders ────────────────────────────────────────────
-    border: '#EBEBF0',
-    borderLight: '#F2F2F7',
-    divider: '#EBEBF0',
-
-    // ─── Text ───────────────────────────────────────────────
-    textPrimary: '#1A1A2E',
-    textSecondary: '#6B7280',
-    textTertiary: '#9CA3AF',
-    textInverse: '#FFFFFF',
-
-    // ─── Status ─────────────────────────────────────────────
-    success: '#059669',
-    successLight: '#ECFDF5',
-    warning: '#D97706',
-    warningLight: '#FFFBEB',
-    danger: '#DC2626',
-    dangerLight: '#FEF2F2',
-    info: '#2563EB',
-    infoLight: '#EFF6FF',
-
-    // ─── Shadows ────────────────────────────────────────────
-    shadow: 'rgba(0, 0, 0, 0.04)',
-    shadowMd: 'rgba(0, 0, 0, 0.06)',
-    shadowLg: 'rgba(0, 0, 0, 0.08)',
-    shadowColored: 'rgba(229, 29, 40, 0.15)',  // Red glow for primary buttons
-
-    // ─── Gradient anchors ───────────────────────────────────
-    gradientRedStart: '#E51D28',
-    gradientRedEnd: '#C41920',
-    gradientDarkStart: '#1A1A2E',
-    gradientDarkEnd: '#16213E',
+  // ── Overlay ────────────────────────────────────────────
+  overlay: 'rgba(0,0,0,0.45)',
+  white: '#FFFFFF',
+  black: '#000000',
 };

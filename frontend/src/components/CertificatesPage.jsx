@@ -274,10 +274,10 @@ const CertificatesPage = ({
               </thead>
               <tbody className="divide-y divide-slate-50">
                 {filteredCertificates.map((cert) => {
-                  const status = getCertificateStatus(
+                  const status = cert.status === 'APPROVED' ? getCertificateStatus(
                     cert.validFrom,
                     cert.validTo
-                  );
+                  ) : cert.status;
                   const daysLeft = getDaysUntilExpiry(cert.validTo);
 
                   return (

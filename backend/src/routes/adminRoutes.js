@@ -148,4 +148,7 @@ router.post(
   adminController.uploadCertificateDoc
 );
 
+// Audit Logs
+router.get("/audit-logs", restrictTo("CSO"), adminController.getAuditLogs);
+
 module.exports = router;
