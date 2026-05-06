@@ -217,12 +217,6 @@ function CertModal({ visible, onClose, onSuccess, editing }) {
           await api.post('/staff/certificates', payload);
         }
       }
-      Alert.alert(
-        'Submitted',
-        editing
-          ? 'Certificate update submitted for CSO approval.'
-          : 'Certificate creation submitted for CSO approval.'
-      );
       onSuccess();
       onClose();
     } catch (err) {
@@ -397,7 +391,7 @@ export default function StaffCertificatesScreen() {
   const handleDelete = (cert) => {
     Alert.alert(
       'Delete Certificate',
-      `Remove "${cert.type?.replace(/_/g, ' ')}"?`,
+      `Remove "${cert.type?.replace(/_/g, ' ')}"?\nThis requires CSO approval.`,
       [
         { text: 'Cancel', style: 'cancel' },
         {

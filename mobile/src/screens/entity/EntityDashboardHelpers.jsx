@@ -79,7 +79,6 @@ export function RequestCertModal({ visible, onClose, onSuccess, editing }) {
       } else {
         await api.post('/entity/entity-certificates', payload);
       }
-      Alert.alert('Submitted', 'Certificate request submitted for CSO approval.');
       onSuccess(); onClose();
     } catch (err) {
       Alert.alert('Error', err.response?.data?.message || 'Could not save.');

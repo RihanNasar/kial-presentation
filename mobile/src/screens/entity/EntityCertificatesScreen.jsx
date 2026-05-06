@@ -128,8 +128,8 @@ export default function EntityCertificatesScreen() {
       }
 
       await entityAPI.createEntityCertificate(formData);
-
-      Alert.alert('Submitted', 'Certificate request submitted for CSO approval.');
+      
+      Alert.alert('Success', 'Certificate uploaded successfully');
       setModalVisible(false);
       setForm({ type: '', validFrom: '', validTo: '', file: null });
       fetchCerts();

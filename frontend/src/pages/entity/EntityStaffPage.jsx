@@ -148,13 +148,13 @@ const EntityStaffPage = () => {
     try {
       let staffIdToUse;
       if (editingStaff) {
-        const res = await entityAPI.updateStaff(editingStaff.id, formData);
+        await entityAPI.updateStaff(editingStaff.id, formData);
         staffIdToUse = editingStaff.id;
-        setSuccess(res.data?.message || 'Staff update submitted for approval');
+        setSuccess('Staff updated successfully');
       } else {
         const res = await entityAPI.createStaff(formData);
         staffIdToUse = res.data.data.id;
-        setSuccess(res.data?.message || 'Staff creation submitted for approval');
+        setSuccess('Staff created successfully');
       }
 
       // Handle new certificates
@@ -244,11 +244,11 @@ const EntityStaffPage = () => {
 
       if (editingCert) {
         await entityAPI.updateCertificate(editingCert.id, formDataToSend);
-        setSuccess('Certificate update submitted for approval');
+        setSuccess('Certificate updated');
       } else {
         formDataToSend.append('staffId', certStaffId);
         await entityAPI.createCertificate(formDataToSend);
-        setSuccess('Certificate creation submitted for approval');
+        setSuccess('Certificate added');
       }
       setCertModalOpen(false);
       fetchStaff();
@@ -287,9 +287,9 @@ const EntityStaffPage = () => {
   const getStatusColor = (status) => {
     if (!status) return 'bg-slate-100 text-slate-500 border-slate-200';
     const s = status.toLowerCase();
-    if (s === 'valid' || s === 'active' || s === 'approved') return 'bg-emerald-50 text-emerald-600 border-emerald-200';
-    if (s === 'expiring' || s === 'pending') return 'bg-amber-50 text-amber-600 border-amber-200';
-    if (s === 'expired' || s === 'rejected') return 'bg-red-50 text-red-600 border-red-200';
+    if (s === 'valid' || s === 'active') return 'bg-emerald-50 text-emerald-600 border-emerald-200';
+    if (s === 'expiring') return 'bg-amber-50 text-amber-600 border-amber-200';
+    if (s === 'expired') return 'bg-red-50 text-red-600 border-red-200';
     return 'bg-slate-100 text-slate-500 border-slate-200';
   };
 
@@ -371,17 +371,11 @@ const EntityStaffPage = () => {
               const isExpanded = expandedStaff[member.id];
               const certs = member.certificates || [];
               const validCerts = certs.filter(c => {
-                const s = c.status === 'APPROVED' ? getCertificateStatus(c.validFrom, c.validTo) : c.status;
-                return s === 'valid' || s === 'APPROVED';
+                const s = getCertificateStatus(c.validFrom, c.validTo);
+                return s === 'Valid' || s === 'Active';
               }).length;
-              const expiringCerts = certs.filter(c => {
-                const s = c.status === 'APPROVED' ? getCertificateStatus(c.validFrom, c.validTo) : c.status;
-                return s === 'expiring' || s === 'PENDING';
-              }).length;
-              const expiredCerts = certs.filter(c => {
-                const s = c.status === 'APPROVED' ? getCertificateStatus(c.validFrom, c.validTo) : c.status;
-                return s === 'expired' || s === 'REJECTED';
-              }).length;
+              const expiringCerts = certs.filter(c => getCertificateStatus(c.validFrom, c.validTo) === 'Expiring Soon').length;
+              const expiredCerts = certs.filter(c => getCertificateStatus(c.validFrom, c.validTo) === 'Expired').length;
 
               return (
                 <div key={member.id} className="border border-slate-100 rounded-2xl overflow-hidden hover:border-slate-200 transition-all">
@@ -483,7 +477,7 @@ const EntityStaffPage = () => {
                       {certs.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                           {certs.map((cert) => {
-                            const status = cert.status === 'APPROVED' ? getCertificateStatus(cert.validFrom, cert.validTo) : cert.status;
+                            const status = getCertificateStatus(cert.validFrom, cert.validTo);
                             return (
                               <div key={cert.id} className="p-3.5 neu-card flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">

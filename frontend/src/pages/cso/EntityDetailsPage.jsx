@@ -610,10 +610,10 @@ const EntityDetailsPage = () => {
             <div className="space-y-4">
               {entity.certificates.map((cert) => {
                 const days = getDaysUntilExpiry(cert.validTo);
-                const status = cert.status === 'APPROVED' ? getCertificateStatus(
+                const status = getCertificateStatus(
                   cert.validFrom,
                   cert.validTo
-                ) : cert.status;
+                );
 
                 return (
                   <div

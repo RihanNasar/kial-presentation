@@ -168,13 +168,12 @@ export const entityAPI = {
   createStaff: (data) => api.post('/entity/staff', data),
   updateStaff: (id, data) => api.put(`/entity/staff/${id}`, data),
   deleteStaff: (id) => api.delete(`/entity/staff/${id}`),
+  getStaffById: (id) => api.get(`/entity/staff/${id}`),
+  getStaffCertificates: (id) => api.get(`/entity/staff/${id}/certificates`),
 
   // Staff Certificates
   getCertificates: () => api.get('/entity/certificates'),
-  createCertificate: (data) => api.post('/entity/certificates', data),
   createStaffCertificate: (data) => api.post('/entity/certificates', data),
-  updateCertificate: (id, data) => api.put(`/entity/certificates/${id}`, data),
-  deleteCertificate: (id) => api.delete(`/entity/certificates/${id}`),
   
   // Entity Certificates
   getEntityCertificates: () => api.get('/entity/entity-certificates'),

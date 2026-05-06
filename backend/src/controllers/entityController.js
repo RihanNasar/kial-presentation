@@ -494,20 +494,34 @@ exports.deleteEntityCertificate = async (req, res, next) => {
       });
     }
 
-    // Direct deletion
-    await prisma.entityCertificate.delete({ where: { id: parseInt(id) } });
+    // Set existing certificate to PENDING
+    await prisma.entityCertificate.update({
+      where: { id: parseInt(id) },
+      data: { status: "PENDING" },
+    });
+
+    // Create Approval Request
+    await prisma.approvalRequest.create({
+      data: {
+        entityType: "EntityCertificate",
+        entityId: parseInt(id),
+        action: "DELETE",
+        requestedBy: req.user.id,
+        status: "PENDING",
+      }
+    });
 
     // Create audit log
     await prisma.auditLog.create({
       data: {
-        action: `Entity certificate deleted: ${certificate.type}`,
+        action: `Entity certificate deletion requested: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Entity certificate deleted successfully",
+      message: "Entity certificate deletion submitted for CSO approval",
     });
   } catch (error) {
     next(error);
@@ -635,20 +649,34 @@ exports.deleteCertificate = async (req, res, next) => {
       });
     }
 
-    // Direct deletion
-    await prisma.certificate.delete({ where: { id: parseInt(id) } });
+    // Set existing certificate to PENDING
+    await prisma.certificate.update({
+      where: { id: parseInt(id) },
+      data: { status: "PENDING" },
+    });
+
+    // Create Approval Request
+    await prisma.approvalRequest.create({
+      data: {
+        entityType: "Certificate",
+        entityId: parseInt(id),
+        action: "DELETE",
+        requestedBy: req.user.id,
+        status: "PENDING",
+      }
+    });
 
     // Create audit log
     await prisma.auditLog.create({
       data: {
-        action: `Certificate deleted: ${certificate.type}`,
+        action: `Certificate deletion requested: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Certificate deleted successfully",
+      message: "Certificate deletion submitted for CSO approval",
     });
   } catch (error) {
     next(error);
@@ -1031,20 +1059,31 @@ exports.deleteEntityCertificate = async (req, res, next) => {
       return next(new AppError("Entity certificate not found or unauthorized", 404));
     }
 
-    await prisma.entityCertificate.delete({
-      where: { id: parseInt(id) }
+    await prisma.entityCertificate.update({
+      where: { id: parseInt(id) },
+      data: { status: "PENDING" },
+    });
+
+    await prisma.approvalRequest.create({
+      data: {
+        entityType: "EntityCertificate",
+        entityId: certificate.id,
+        action: "DELETE",
+        requestedBy: req.user.id,
+        status: "PENDING",
+      },
     });
 
     await prisma.auditLog.create({
       data: {
-        action: `Deleted entity certificate: ${certificate.type}`,
+        action: `Requested deletion of entity certificate: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Entity certificate deleted successfully",
+      message: "Entity certificate deletion requested successfully",
     });
   } catch (error) {
     next(error);

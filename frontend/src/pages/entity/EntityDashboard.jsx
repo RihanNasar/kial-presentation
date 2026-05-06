@@ -222,14 +222,14 @@ const EntityDashboard = () => {
   };
 
   const handleDeleteEntityCert = async (certId) => {
-    if (!window.confirm("Delete this entity certificate?")) return;
+    if (!window.confirm("Submit request to delete this entity certificate?")) return;
     try {
       await entityAPI.deleteEntityCertificate(certId);
-      setSuccess("Certificate deleted successfully");
+      setSuccess("Certificate deletion requested");
       fetchDashboard();
       setTimeout(() => setSuccess(""), 3000);
     } catch (err) {
-      setError("Failed to delete certificate");
+      setError("Failed to submit deletion request");
       setTimeout(() => setError(""), 3000);
     }
   };

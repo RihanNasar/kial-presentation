@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { adminAPI, authAPI, entityAPI } from '../../services/api';
+import { adminAPI, authAPI } from '../../services/api';
 import {
   ArrowLeft, User, FileText, Calendar, Shield, Mail,
   Edit2, Trash2, Plus, ChevronDown, Upload, CheckCircle
@@ -101,25 +101,21 @@ const EntityStaffDetailsPage = () => {
   const handleCertSubmit = async (e) => {
     e.preventDefault();
     try {
-      const formDataToSend = new FormData();
-      formDataToSend.append('type', certFormData.type);
-      if (certFormData.validFrom) formDataToSend.append('validFrom', certFormData.validFrom);
-      if (certFormData.validTo) formDataToSend.append('validTo', certFormData.validTo);
-      if (certFormData.department) formDataToSend.append('department', certFormData.department);
-      formDataToSend.append('staffId', id);
-      
-      if (certFormData.file) {
-        formDataToSend.append('document', certFormData.file);
-      } else if (certFormData.docUrl) {
-        formDataToSend.append('docUrl', certFormData.docUrl);
-      }
+      const payload = { 
+        type: certFormData.type,
+        validFrom: certFormData.validFrom,
+        validTo: certFormData.validTo,
+        docUrl: certFormData.docUrl || null,
+        department: certFormData.department,
+        staffId: parseInt(id) 
+      };
       
       if (editingCert) {
-        await entityAPI.updateCertificate(editingCert.id, formDataToSend);
-        setSuccess('Certificate update submitted for approval');
+        await adminAPI.updateCertificate(editingCert.id, payload);
+        setSuccess('Certificate updated');
       } else {
-        await entityAPI.createCertificate(formDataToSend);
-        setSuccess('Certificate creation submitted for approval');
+        await adminAPI.createCertificate(payload);
+        setSuccess('Certificate added');
       }
       setCertModalOpen(false);
       fetchStaff();
@@ -133,7 +129,7 @@ const EntityStaffDetailsPage = () => {
   const handleDeleteCert = async (certId) => {
     if (!window.confirm('Delete this certificate?')) return;
     try {
-      await entityAPI.deleteCertificate(certId);
+      await adminAPI.deleteCertificate(certId);
       setSuccess('Certificate deleted');
       fetchStaff();
       setTimeout(() => setSuccess(''), 3000);
@@ -287,7 +283,7 @@ const EntityStaffDetailsPage = () => {
         {certs.length > 0 ? (
           <div className="space-y-3">
             {certs.map((cert) => {
-              const status = cert.status === 'APPROVED' ? getCertificateStatus(cert.validFrom, cert.validTo) : cert.status;
+              const status = getCertificateStatus(cert.validFrom, cert.validTo);
               const daysLeft = getDaysUntilExpiry(cert.validTo);
               return (
                 <div key={cert.id} className="flex items-center gap-4 p-4 rounded-2xl border border-slate-100 hover:bg-slate-50/60 transition-colors">

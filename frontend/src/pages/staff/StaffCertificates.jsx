@@ -8,8 +8,6 @@ import DocumentPreview from '../../components/DocumentPreview';
 import { formatDate, getDaysUntilExpiry } from '../../utils/helpers';
 
 const getBadgeStyle = (status, validTo) => {
-  if (status === 'PENDING') return 'bg-amber-50 text-amber-600 border-amber-100';
-  if (status === 'REJECTED') return 'bg-red-50 text-red-600 border-red-100';
   if (status !== 'APPROVED') return 'bg-slate-100 text-slate-600 border-slate-200';
   if (!validTo) return 'bg-slate-100 text-slate-600 border-slate-200';
   

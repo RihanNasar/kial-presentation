@@ -151,15 +151,11 @@ function StaffModal({ visible, onClose, onSuccess, editing }) {
     }
     setSaving(true);
     try {
-      let message = 'Request submitted for CSO approval.';
       if (editing) {
-        const res = await entityAPI.updateStaff(editing.id, form);
-        message = res.data?.message || message;
+        await entityAPI.updateStaff(editing.id, form);
       } else {
-        const res = await entityAPI.createStaff(form);
-        message = res.data?.message || message;
+        await entityAPI.createStaff(form);
       }
-      Alert.alert('Submitted', message);
       onSuccess();
       onClose();
     } catch (err) {
@@ -227,7 +223,6 @@ function CertModal({ visible, onClose, onSuccess, staffMember }) {
     setSaving(true);
     try {
       await entityAPI.createCertificate({ ...form, staffId: staffMember.id });
-      Alert.alert('Submitted', 'Certificate creation submitted for CSO approval.');
       onSuccess();
       onClose();
     } catch (err) {

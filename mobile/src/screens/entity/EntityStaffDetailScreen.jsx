@@ -8,7 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import LoadingSpinner from '../../components/LoadingSpinner';
-import { entityAPI, adminAPI } from '../../services/api';
+import { entityAPI } from '../../services/api';
 
 const fmt = (d) => {
   if (!d) return '—';
@@ -54,10 +54,12 @@ export default function EntityStaffDetailScreen({ route, navigation }) {
 
   const fetchData = useCallback(async () => {
     try {
-      const staffRes = await adminAPI.getStaffById(staffId);
-      const staffData = staffRes.data?.data ?? staffRes.data?.staff ?? staffRes.data;
-      setStaffMember(staffData);
-      const certs = staffData?.certificates ?? [];
+      const [staffRes, certRes] = await Promise.all([
+        entityAPI.getStaffById(staffId),
+        entityAPI.getStaffCertificates(staffId),
+      ]);
+      setStaffMember(staffRes.data?.data ?? staffRes.data?.staff ?? staffRes.data);
+      const certs = certRes.data?.data ?? certRes.data?.certificates ?? certRes.data ?? [];
       setCertificates(Array.isArray(certs) ? certs : []);
     } catch (err) {
       console.warn(err.message);

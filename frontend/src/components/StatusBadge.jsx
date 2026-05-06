@@ -1,9 +1,7 @@
 import { getApprovalStatusColor, getStatusColor } from '../utils/helpers';
 
-const StatusBadge = ({ status }) => {
-  const isApprovalStatus = ['PENDING', 'APPROVED', 'REJECTED'].includes(status);
-  
-  if (isApprovalStatus) {
+const StatusBadge = ({ status, type = 'approval' }) => {
+  if (type === 'approval') {
     return (
       <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${getApprovalStatusColor(status)}`}>
         {status}
