@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { entityAPI, authAPI } from '../../services/api';
 import {
   Users, Plus, Edit2, Search, FileText, Trash2,
-  ChevronDown, ChevronRight, Calendar, Shield, X, Upload, Download
+  ChevronDown, ChevronRight, Calendar, Shield, X, Upload, Download, Lock
 } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Alert from '../../components/Alert';
@@ -441,20 +441,29 @@ const EntityStaffPage = () => {
 
                     {/* Actions */}
                     <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-                      <button
-                        onClick={() => handleOpenModal(member)}
-                        className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
-                        title="Edit staff"
-                      >
-                        <Edit2 size={16} />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteStaff(member.id)}
-                        className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
-                        title="Delete staff"
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                      {member.status === 'PENDING' ? (
+                        <div className="flex items-center gap-1 px-2 py-1 bg-amber-50 rounded-lg border border-amber-100 cursor-not-allowed group relative" title="Pending Approval - Locked">
+                          <Lock size={14} className="text-amber-500" />
+                          <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wide">Locked</span>
+                        </div>
+                      ) : (
+                        <>
+                          <button
+                            onClick={() => handleOpenModal(member)}
+                            className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
+                            title="Edit staff"
+                          >
+                            <Edit2 size={16} />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteStaff(member.id)}
+                            className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                            title="Delete staff"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -500,13 +509,20 @@ const EntityStaffPage = () => {
                                   <span className={`text-[9px] font-bold px-2 py-0.5 rounded border ${getStatusColor(status)}`}>
                                     {status || 'N/A'}
                                   </span>
-                                  <button
-                                    onClick={() => handleOpenCertModal(member.id, cert)}
-                                    className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
-                                    title="Edit"
-                                  >
-                                    <Edit2 size={12} />
-                                  </button>
+                                  {cert.status === 'PENDING' ? (
+                                    <div className="flex items-center gap-1 px-1.5 py-0.5 bg-amber-50 rounded border border-amber-100 cursor-not-allowed group relative" title="Pending Approval - Locked (Edit Disabled)">
+                                      <Lock size={12} className="text-amber-500" />
+                                      <span className="text-[9px] font-bold text-amber-600 uppercase">Locked</span>
+                                    </div>
+                                  ) : (
+                                    <button
+                                      onClick={() => handleOpenCertModal(member.id, cert)}
+                                      className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
+                                      title="Edit"
+                                    >
+                                      <Edit2 size={12} />
+                                    </button>
+                                  )}
                                   <button
                                     onClick={() => handleDeleteCert(cert.id)}
                                     className="p-1 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"

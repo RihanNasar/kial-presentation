@@ -74,12 +74,21 @@ const StaffCard = ({ item, expanded, onToggle, onView, onEdit, onDelete, onAddCe
             <TouchableOpacity onPress={() => onView(item)}>
               <Ionicons name="eye-outline" size={18} color="#94a3b8" />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => onEdit(item)}>
-              <Ionicons name="create-outline" size={18} color="#94a3b8" />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => onDelete(item)}>
-              <Ionicons name="trash-outline" size={18} color="#cbd5e1" />
-            </TouchableOpacity>
+            {item.status === 'PENDING' ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#FEF3C7', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }}>
+                <Ionicons name="lock-closed" size={12} color="#92400E" />
+                <Text style={{ fontSize: 9, fontFamily: typography.fontBold, color: '#92400E' }}>LOCKED</Text>
+              </View>
+            ) : (
+              <>
+                <TouchableOpacity onPress={() => onEdit(item)}>
+                  <Ionicons name="create-outline" size={18} color="#94a3b8" />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => onDelete(item)}>
+                  <Ionicons name="trash-outline" size={18} color="#cbd5e1" />
+                </TouchableOpacity>
+              </>
+            )}
           </View>
           <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={16} color={colors.textMuted} />
         </View>

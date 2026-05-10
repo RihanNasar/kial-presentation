@@ -23,6 +23,7 @@ import {
   Trash2,
   Upload,
   Shield,
+  Lock,
 } from "lucide-react";
 import { AreaChart, Area, ResponsiveContainer, Tooltip, YAxis, BarChart, Bar, XAxis } from "recharts";
 import LoadingSpinner from "../../components/LoadingSpinner";
@@ -605,9 +606,16 @@ const EntityDashboard = () => {
                             <FileText size={16} />
                           </button>
                         )}
-                        <button onClick={() => handleEditEntityCert(cert)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
-                          <Edit2 size={16} />
-                        </button>
+                        {cert.status === 'PENDING' ? (
+                          <div className="flex items-center gap-1 px-2 py-1 bg-amber-50 rounded-lg border border-amber-100 cursor-not-allowed group relative" title="Pending Approval - Locked (Edit Disabled)">
+                            <Lock size={14} className="text-amber-500" />
+                            <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wide">Locked</span>
+                          </div>
+                        ) : (
+                          <button onClick={() => handleEditEntityCert(cert)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
+                            <Edit2 size={16} />
+                          </button>
+                        )}
                         <button onClick={() => handleDeleteEntityCert(cert.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Delete">
                           <Trash2 size={16} />
                         </button>

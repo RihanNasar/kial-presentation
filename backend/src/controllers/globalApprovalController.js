@@ -173,10 +173,21 @@ exports.getPendingRequests = async (req, res, next) => {
        return { ...req, currentData };
     }));
 
+    // Separate live from orphaned (underlying record was deleted)
+    const live = enriched.filter(r => r.currentData !== null);
+    const orphanedIds = enriched.filter(r => r.currentData === null).map(r => r.id);
+
+    // Auto-purge orphaned approval requests from the DB so they never surface again
+    if (orphanedIds.length > 0) {
+      await prisma.approvalRequest.deleteMany({
+        where: { id: { in: orphanedIds } }
+      });
+    }
+
     res.json({
       success: true,
-      count: enriched.length,
-      data: enriched,
+      count: live.length,
+      data: live,
     });
   } catch (error) {
     next(error);

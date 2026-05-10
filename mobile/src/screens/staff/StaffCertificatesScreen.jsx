@@ -101,9 +101,16 @@ const CertCard = ({ cert, onEdit, onDelete }) => (
         <Text style={styles.docText}>No Document</Text>
       )}
       <View style={styles.cardActions}>
-        <TouchableOpacity onPress={() => onEdit(cert)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Ionicons name="create-outline" size={17} color="#94a3b8" />
-        </TouchableOpacity>
+        {cert.status === 'PENDING' ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#FEF3C7', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }}>
+            <Ionicons name="lock-closed" size={12} color="#92400E" />
+            <Text style={{ fontSize: 9, fontFamily: typography.fontBold, color: '#92400E' }}>LOCKED</Text>
+          </View>
+        ) : (
+          <TouchableOpacity onPress={() => onEdit(cert)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+            <Ionicons name="create-outline" size={17} color="#94a3b8" />
+          </TouchableOpacity>
+        )}
         <TouchableOpacity onPress={() => onDelete(cert)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           <Ionicons name="trash-outline" size={17} color="#cbd5e1" />
         </TouchableOpacity>

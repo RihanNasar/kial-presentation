@@ -3,6 +3,8 @@ const { PrismaPg } = require("@prisma/adapter-pg");
 const { Pool } = require("pg");
 const AppError = require("../utils/AppError");
 const { isExpired, isExpiringSoon } = require("../utils/dateHelpers");
+const { checkPendingApproval } = require("../utils/approvalHelpers");
+const { deleteUploadedFile } = require("../utils/fileHelper");
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
@@ -62,6 +64,8 @@ exports.updateMyProfile = async (req, res, next) => {
     if (!staff) {
       return next(new AppError("Staff profile not found", 404));
     }
+
+    await checkPendingApproval(prisma, "Staff", staff.id);
 
     // Create an Approval Request instead of directly updating
     const request = await prisma.approvalRequest.create({
@@ -234,8 +238,12 @@ exports.updateCertificate = async (req, res, next) => {
       return next(new AppError("You can only update your own certificates", 403));
     }
 
+    await checkPendingApproval(prisma, "Certificate", existing.id);
+
     let finalDocUrl = stringDocUrl || existing.docUrl;
     if (req.file) {
+      // Delete the old file from disk since we have a new one
+      deleteUploadedFile(existing.docUrl);
       finalDocUrl = `/uploads/documents/${req.file.filename}`;
     }
 
@@ -311,51 +319,30 @@ exports.deleteCertificate = async (req, res, next) => {
       return next(new AppError("You can only delete your own certificates", 403));
     }
 
-    // If certificate was REJECTED, allow direct deletion without approval
-    if (certificate.status === "REJECTED") {
-      await prisma.certificate.delete({ where: { id: parseInt(id) } });
-
-      await prisma.auditLog.create({
-        data: {
-          action: `Rejected certificate deleted: ${certificate.type}`,
-          userId: req.user.id,
-        },
-      });
-
-      return res.json({
-        success: true,
-        message: "Rejected certificate deleted successfully",
-      });
-    }
-
-    // Set existing certificate to PENDING
-    await prisma.certificate.update({
-      where: { id: parseInt(id) },
-      data: { status: "PENDING" },
-    });
-
-    // Create Approval Request instead of deleting directly
-    await prisma.approvalRequest.create({
-      data: {
+    // Delete any associated approval requests first
+    await prisma.approvalRequest.deleteMany({
+      where: {
         entityType: "Certificate",
         entityId: parseInt(id),
-        action: "DELETE",
-        requestedBy: userId,
-        status: "PENDING",
-      }
+      },
     });
 
-    // Create audit log
+    // Delete the certificate document from disk
+    deleteUploadedFile(certificate.docUrl);
+
+    // Directly delete the certificate
+    await prisma.certificate.delete({ where: { id: parseInt(id) } });
+
     await prisma.auditLog.create({
       data: {
-        action: `Certificate deletion requested: ${certificate.type}`,
+        action: `Certificate deleted: ${certificate.type}`,
         userId: req.user.id,
       },
     });
 
     res.json({
       success: true,
-      message: "Certificate deletion submitted for CSO approval",
+      message: "Certificate deleted successfully",
     });
   } catch (error) {
     next(error);

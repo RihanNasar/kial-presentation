@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { adminAPI, authAPI } from '../../services/api';
 import {
   ArrowLeft, User, FileText, Calendar, Shield, Mail,
-  Edit2, Trash2, Plus, ChevronDown, Upload, CheckCircle
+  Edit2, Trash2, Plus, ChevronDown, Upload, CheckCircle, Lock
 } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Alert from '../../components/Alert';
@@ -311,13 +311,20 @@ const EntityStaffDetailsPage = () => {
                   </div>
                   <StatusBadge status={status} />
                   <div className="flex items-center gap-1 shrink-0">
-                    <button
-                      onClick={() => handleOpenCertModal(cert)}
-                      className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
-                      title="Edit"
-                    >
-                      <Edit2 size={14} />
-                    </button>
+                    {cert.status === 'PENDING' ? (
+                      <div className="flex items-center gap-1 px-2 py-1 bg-amber-50 rounded-lg border border-amber-100 cursor-not-allowed group relative" title="Pending Approval - Locked (Edit Disabled)">
+                        <Lock size={14} className="text-amber-500" />
+                        <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wide">Locked</span>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => handleOpenCertModal(cert)}
+                        className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
+                        title="Edit"
+                      >
+                        <Edit2 size={14} />
+                      </button>
+                    )}
                     <button
                       onClick={() => handleDeleteCert(cert.id)}
                       className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"

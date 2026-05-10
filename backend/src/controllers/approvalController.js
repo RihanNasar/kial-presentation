@@ -3,6 +3,7 @@ const { PrismaPg } = require("@prisma/adapter-pg");
 const { Pool } = require("pg");
 const AppError = require("../utils/AppError");
 const { sendApprovalNotification } = require("../services/emailService");
+const { deleteUploadedFile } = require("../utils/fileHelper");
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
@@ -258,6 +259,9 @@ exports.updateCertificate = async (req, res, next) => {
 
     let finalDocUrl = docUrl || undefined;
     if (req.file) {
+      // Fetch existing to delete its old file
+      const existing = await prisma.certificate.findUnique({ where: { id: parseInt(id) } });
+      if (existing) deleteUploadedFile(existing.docUrl);
       finalDocUrl = `/uploads/documents/${req.file.filename}`;
     }
 
@@ -296,9 +300,15 @@ exports.deleteCertificate = async (req, res, next) => {
   try {
     const { id } = req.params;
 
+    // Fetch to get docUrl before deleting
+    const cert = await prisma.certificate.findUnique({ where: { id: parseInt(id) } });
+
     await prisma.certificate.delete({
       where: { id: parseInt(id) },
     });
+
+    // Delete the document file from disk
+    if (cert) deleteUploadedFile(cert.docUrl);
 
     res.json({
       success: true,

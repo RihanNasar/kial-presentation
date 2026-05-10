@@ -10,6 +10,7 @@ import {
   AlertCircle,
   User,
   ExternalLink,
+  Lock,
 } from "lucide-react";
 import LoadingSpinner from "./LoadingSpinner";
 import Alert from "./Alert";
@@ -362,13 +363,20 @@ const CertificatesPage = ({
                               <FileText size={16} />
                             </button>
                           )}
-                          <button
-                            onClick={() => handleOpenModal(cert)}
-                            className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors"
-                            title="Edit"
-                          >
-                            <Edit2 size={16} />
-                          </button>
+                          {cert.status === 'PENDING' ? (
+                            <div className="flex items-center gap-1 px-2 py-1 bg-amber-50 rounded-lg border border-amber-100 cursor-not-allowed group relative" title="Pending Approval - Locked (Edit Disabled)">
+                              <Lock size={14} className="text-amber-500" />
+                              <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wide">Locked</span>
+                            </div>
+                          ) : (
+                            <button
+                              onClick={() => handleOpenModal(cert)}
+                              className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors"
+                              title="Edit"
+                            >
+                              <Edit2 size={16} />
+                            </button>
+                          )}
                           <button
                             onClick={() => handleDelete(cert.id)}
                             className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
